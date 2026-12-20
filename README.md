@@ -1,6 +1,6 @@
 # k-proc-supervisor
 
-K0134 · 进程监督策略 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0134 · 进程监督策略 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 进程监督树协调器，实现 one_for_one(0)、one_for_all(1) 与 rest_for_one(2) 三种重启策略与最大重启预算控制。
 
@@ -11,7 +11,7 @@ K0134 · 进程监督策略 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import proc_supervisor;`：
 
 ```sh
-k add kense-labs/k-proc-supervisor --version "^0.1.0"
+k add kense-labs/k-proc-supervisor --version "^0.1.1"
 k lock
 k audit
 ```

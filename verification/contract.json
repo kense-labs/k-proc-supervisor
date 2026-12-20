@@ -1,0 +1,8 @@
+{
+  "scope": "进程监督树协调器，实现 one_for_one(0)、one_for_all(1) 与 rest_for_one(2) 三种重启策略与最大重启预算控制。",
+  "domain": "枚举三种监督策略、4 个工作进程故障下标 -1..4 与已重启次数，校验重启掩码与超预算拒绝。",
+  "mutant": [
+    "if sup.restarts >= sup.max_restarts",
+    "if sup.restarts > sup.max_restarts"
+  ]
+}

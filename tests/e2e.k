@@ -17,5 +17,11 @@ fn main() {
 
     // 03: out-of-range worker index rejected
     assert(proc_supervisor::reconcile(s0, 4, mask) == 1);
+
+    // 04: invalid strategy diagnostic
+    var s_bad = proc_supervisor::Supervisor { strategy: 9, workers: 4, max_restarts: 1, restarts: 0 };
+    let rc_bad = proc_supervisor::reconcile(s_bad, 0, mask);
+    assert(rc_bad == 1 && proc_supervisor::supervisor_diagnostic(rc_bad) == "invalid strategy or worker index");
+    assert(proc_supervisor::supervisor_diagnostic(0) == "ok");
     print("E2E OK");
 }

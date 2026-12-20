@@ -1,6 +1,6 @@
 namespace proc_supervisor;
 import std;
-import .internal.core;
+import .internal.proc_supervisor_core;
 
 struct Supervisor {
     // 0=one_for_one, 1=one_for_all, 2=rest_for_one
@@ -27,7 +27,7 @@ fn reconcile(sup: Supervisor&, failed_idx: i64, restart_mask: i64&) -> i64 {
     if sup.restarts >= sup.max_restarts {
         return 2;
     }
-    restart_mask = core::strategy_mask(sup.strategy, sup.workers, failed_idx);
+    restart_mask = proc_supervisor_core::strategy_mask(sup.strategy, sup.workers, failed_idx);
     sup.restarts += 1;
     return 0;
 }

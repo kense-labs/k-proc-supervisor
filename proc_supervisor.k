@@ -10,13 +10,13 @@ struct Supervisor {
     restarts:     i64 = 0,
 }
 
-fn supervisor_diagnostic(rc: i64) -> const u8[:] {
+inline fn supervisor_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid strategy or worker index"; }
     return "restart budget exhausted";
 }
 
-fn reconcile(sup: Supervisor&, failed_idx: i64, restart_mask: i64&) -> i64 {
+inline fn reconcile(sup: Supervisor&, failed_idx: i64, restart_mask: i64&) -> i64 {
     restart_mask = 0;
     if sup.strategy < 0 || sup.strategy > 2 || sup.workers < 1 || sup.workers > 8 {
         return 1;

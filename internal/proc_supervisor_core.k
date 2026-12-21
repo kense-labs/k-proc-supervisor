@@ -1,7 +1,7 @@
 namespace proc_supervisor_core;
 import std;
 
-fn strategy_mask(strategy: i64, n_workers: i64, failed_idx: i64) -> i64 {
+inline fn strategy_mask(strategy: i64, n_workers: i64, failed_idx: i64) -> i64 {
     if strategy == 0 {
         return 1 << failed_idx;
     }

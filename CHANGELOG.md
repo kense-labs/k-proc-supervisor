@@ -2,6 +2,11 @@
 
 All notable changes to `k-proc-supervisor` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-21
+
+### Added
+- Added `reset_restarts`, `remaining_restarts`, `is_exhausted`, `worker_in_mask`, and `affected_count` to complete the `proc_supervisor` API.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

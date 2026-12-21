@@ -16,6 +16,34 @@ inline fn supervisor_diagnostic(rc: i64) -> const u8[:] {
     return "restart budget exhausted";
 }
 
+inline fn reset_restarts(sup: Supervisor&) {
+    sup.restarts = 0;
+}
+
+inline fn remaining_restarts(sup: Supervisor&) -> i64 {
+    let rem = sup.max_restarts - sup.restarts;
+    return if rem > 0 { rem } else { 0 };
+}
+
+inline fn is_exhausted(sup: Supervisor&) -> bool {
+    return sup.restarts >= sup.max_restarts;
+}
+
+inline fn worker_in_mask(mask: i64, idx: i64) -> bool {
+    if idx < 0 || idx >= 63 { return false; }
+    return ((mask >> idx) & 1) != 0;
+}
+
+inline fn affected_count(mask: i64) -> i64 {
+    var m = mask;
+    var c: i64 = 0;
+    while m != 0 {
+        m &= m - 1;
+        c += 1;
+    }
+    return c;
+}
+
 inline fn reconcile(sup: Supervisor&, failed_idx: i64, restart_mask: i64&) -> i64 {
     restart_mask = 0;
     if sup.strategy < 0 || sup.strategy > 2 || sup.workers < 1 || sup.workers > 8 {

@@ -26,4 +26,10 @@ fn main() {
             }
         }
     }
+    var sup = proc_supervisor::Supervisor { strategy: 2, workers: 4, max_restarts: 1, restarts: 0 };
+    var mask: i64 = 0;
+    let rc = proc_supervisor::reconcile(sup, 1, mask);
+    law(k, true, rc == 0 && proc_supervisor::is_exhausted(sup), proc_supervisor::affected_count(mask) == 3 && proc_supervisor::worker_in_mask(mask, 2)); k += 1;
+    proc_supervisor::reset_restarts(sup);
+    law(k, true, !proc_supervisor::is_exhausted(sup), proc_supervisor::remaining_restarts(sup) == 1); k += 1;
 }

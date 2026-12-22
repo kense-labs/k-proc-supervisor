@@ -4,5 +4,12 @@
   "mutant": [
     "if sup.restarts >= sup.max_restarts",
     "if sup.restarts > sup.max_restarts"
-  ]
+  ],
+  "verifiedBounds": {
+    "full": 47,
+    "prefix": 46,
+    "previousFull": 45,
+    "previousSource": "8a4284e6d67f3e44da164a3c4e97506e222152b0",
+    "preservedRowsSha256": "53275e3dea583ebd1c56a244027678a358f91298dd624d90364b0c27cde26f8a"
+  }
 }

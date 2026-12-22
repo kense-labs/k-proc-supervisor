@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `8a4284e6d67f3e44da164a3c4e97506e222152b0`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `0cc8f76a60261a1ea5165c85188f37318797a7a5`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为进程监督树协调器，实现 one_for_one(0)、one_for_all(1) 与 rest_for_one(2) 三种重启策略与最大重启预算控制。
-- [独立判据及枚举](model.k) 生成 45 个观察值，期望为真的有 18 个，为假的有 27 个。
+- [独立判据及枚举](model.k) 生成 47 个观察值，期望为真的有 20 个，为假的有 27 个。
 - 输入边界为枚举三种监督策略、4 个工作进程故障下标 -1..4 与已重启次数，校验重启掩码与超预算拒绝。
-- 契约文件 SHA-256 为 `8428853b41b20134e49424fc2b3c2b73eecbd980ac2bb94bea1d15b3f0c3b6f4`。
+- 契约文件 SHA-256 为 `79e4a84ab2073dc9942b0f139c3c6e22a6f96a67894b4449bb392a647c57171f`。
 
 ## 结果
 
 ```text
-states: 89 generated, 45 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=44 Evaluate=44
+states: 93 generated, 47 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=46 Evaluate=46
 VERDICT: PASS
-states: 91 generated, 46 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=45 Evaluate=45
+states: 95 generated, 48 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=47 Evaluate=47
 VERDICT: PASS
 ```
 
